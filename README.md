@@ -7,9 +7,21 @@
 
 My Python solutions for [Advent of Code 2026](https://adventofcode.com/2026).
 
+---
+
+## 🤖 AI Usage Disclaimer
+
+Artificial intelligence (AI) was used to assist in writing and structuring this README to save time and improve the presentation of this repository.
+
+The puzzle solutions, implementation and problem-solving are my own work. AI is not used to generate the final solutions, as the primary purpose of this challenge is to develop my own programming skills, strengthen my logical thinking and improve my understanding of algorithms and software development.
+
+I believe AI is a valuable tool for developer productivity, but it should complement personal learning rather than replace it.
+
+AI-assisted documentation. Independent problem-solving. Continuous learning.
+
 This repository documents my journey through Advent of Code, with a focus on writing clean, readable and efficient Python code while continuously improving my skills as a software developer.
 
----
+
 
 ## 🎯 My Goal for 2026
 
