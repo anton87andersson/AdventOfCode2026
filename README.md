@@ -141,4 +141,8 @@ Success is not measured only by the number of stars earned, but also by the know
 
 **Correctness first. Readability always. Optimization when it matters.**
 
+<<<<<<< HEAD
 Happy coding! 🎄
+=======
+Happy coding! 🎄
+>>>>>>> 45173ccb3fa0b32c18ad1e74c6573738a9682026
