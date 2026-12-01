@@ -1,0 +1,16 @@
+# Advent of Code puzzle inputs
+input.txt
+
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment variables
+.env
+
+# VS Code
+.vscode/
