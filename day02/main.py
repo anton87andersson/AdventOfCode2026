@@ -1,11 +1,6 @@
-
 from pathlib import Path
 from time import perf_counter
 from collections import Counter
-
-
-
-# Stuff to know for this
 
 # The order of the colored waypoint is:
 # r o y g b v 
@@ -16,7 +11,6 @@ def read_input(filename):
     # Get the filename
     path = Path(__file__).parent / filename
     return path.read_text().strip()
-
 
 def count_steps(current_position, target_color):
 
