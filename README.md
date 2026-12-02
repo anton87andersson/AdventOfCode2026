@@ -107,7 +107,7 @@ External libraries may be used when they provide a clear benefit, but the Python
 | Day | Part 1 | Part 2 |
 |:---:|:---:|:---:|
 | 01 | ⭐ | ⭐ |
-| 02 | — | — |
+| 02 | ⭐ | ⭐ |
 | 03 | — | — |
 
 The progress table will be updated throughout the challenge.
