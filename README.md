@@ -108,7 +108,7 @@ External libraries may be used when they provide a clear benefit, but the Python
 |:---:|:---:|:---:|
 | 01 | ⭐ | ⭐ |
 | 02 | ⭐ | ⭐ |
-| 03 | — | — |
+| 03 | ⭐ | ⭐ |
 
 The progress table will be updated throughout the challenge.
 
