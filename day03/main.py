@@ -11,6 +11,30 @@ def read_input(filename):
     return path.read_text().splitlines()
 
 
+def get_trees(data):
+
+    # Create an empty set to store all tree coordinates
+    # Using a set makes it faster to check if a tree exists
+    trees = set()
+
+    # Loop through every row in the grid
+    # y is the row index and row contains the characters
+    for y, row in enumerate(data):
+
+        # Loop through every character on the current row
+        # x is the column index and char is the character
+        for x, char in enumerate(row):
+
+            # Check if the current position contains a tree
+            if char == "#":
+
+                # Save the tree coordinates as a tuple (x, y)
+                trees.add((x, y))
+
+    # Return the set containing all tree coordinates
+    return trees
+
+
 def star1(data):
 
     # Count the number of rows in the grid
@@ -19,65 +43,45 @@ def star1(data):
     # Count the number of columns in the grid
     width = len(data[0])
 
-    # Create an empty set to store the tree coordinates
-    # Using a set makes it faster to check if a tree exists
-    trees = set()
+    # Get all tree coordinates using our shared function
+    trees = get_trees(data)
 
-    # Loop through every row in the grid
-    # y is the row index and row contains the characters on that row
-    for y, row in enumerate(data):
-
-        # Loop through every character on the current row
-        # x is the column index and char is the character
-        for x, char in enumerate(row):
-
-            # Check if the current position contains a tree (#)
-            if char == "#":
-
-                # Save the coordinates as a tuple (x, y)
-                # x is the column
-                # y is the row
-                trees.add((x, y))
-
-    # Counter for sqaures
+    # Counter for squares
     squares = 0
 
-    # Loop through every tree we saved earlier
-    # Each tree is considered a possible top-left corner of a square
+    # Each tree is considered a possible top-left corner
     for x, y in trees:
 
-        # width - x - 1 calculates how many steps we can move right
-        # height - y - 1 calculates how many steps we can move down
+        # width - x - 1 calculates how far we can move right
+        # height - y - 1 calculates how far we can move down
         #
-        # Since a square must have equal side lengths,
-        # we choose the smallest of these two values
+        # A square must have equal side lengths,
+        # so we choose the smallest of these two values
         #
         # We subtract 1 because indexing starts at 0
         max_distance = min(width - x - 1, height - y - 1)
 
-        # Test all possible side lengths of the square
+        # Test all possible side lengths
         # d represents the current side length
         #
-        # We start at 1 because a square must have a positive side length
-        # We add 1 because range() does not include the stop value
+        # Start at 1 because a square must have a positive side length
+        # Add 1 because range() does not include the stop value
         for d in range(1, max_distance + 1):
 
-            # Calculate the coordinates of the top-right corner
+            # Calculate the top-right corner
             # Move d steps to the right
             top_right = (x + d, y)
 
-            # Calculate the coordinates of the bottom-left corner
+            # Calculate the bottom-left corner
             # Move d steps down
             bottom_left = (x, y + d)
 
-            # Calculate the coordinates of the bottom-right corner
-            # Move d steps to the right and d steps down
+            # Calculate the bottom-right corner
+            # Move d steps right and d steps down
             bottom_right = (x + d, y + d)
 
             # Check if all three remaining corners contain trees
-            #
-            # We do not need to check the top-left corner
-            # because we already know there is a tree at that position
+            # The top-left corner is already a known tree
             if (
                 top_right in trees
                 and bottom_left in trees
@@ -85,34 +89,19 @@ def star1(data):
             ):
 
                 # All four corners contain trees
-                # We have found a valid square
                 # Increase the square counter by 1
                 squares += 1
 
-    # Return the total number of squares found
-    # This happens after all trees and side lengths have been checked
+    # Return the total number of grid-aligned squares
     return squares
 
 
-# Function for solving the second star
 def star2(data):
 
-    # Create an empty set to store all tree coordinates
-    trees = set()
+    # Get all tree coordinates using our shared function
+    trees = get_trees(data)
 
-    # Loop through every row in the grid
-    for y, row in enumerate(data):
-
-        # Loop through every character on the current row
-        for x, char in enumerate(row):
-
-            # Check if the current position contains a tree
-            if char == "#":
-
-                # Save the tree coordinates as a tuple
-                trees.add((x, y))
-
-    # Counter for sqaures
+    # Counter for squares
     squares = 0
 
     # Select the first tree (corner A)
@@ -125,10 +114,10 @@ def star2(data):
             if (x1, y1) == (x2, y2):
                 continue
 
-            # Calculate the horizontal distance between A and B
+            # Calculate the horizontal movement from A to B
             dx = x2 - x1
 
-            # Calculate the vertical distance between A and B
+            # Calculate the vertical movement from A to B
             dy = y2 - y1
 
             # Rotate the movement 90 degrees clockwise
@@ -145,7 +134,7 @@ def star2(data):
             corner_d = (x1 + rotated_dx, y1 + rotated_dy)
 
             # Check if both remaining corners contain trees
-            # We already know that corner A and B contain trees
+            # We already know that A and B contain trees
             if corner_c in trees and corner_d in trees:
 
                 # All four corners contain trees
@@ -157,8 +146,8 @@ def star2(data):
     return squares // 4
 
 
-# Main function of the program
 def main():
+
     # Read the input from text file
     data = read_input("input.txt")
 
@@ -167,7 +156,7 @@ def main():
 
     # Run the program
     for aoc_part in (star1, star2):
-        
+
         # Start the counter
         start = perf_counter()
 
@@ -181,9 +170,8 @@ def main():
         print(f"* {aoc_part.__name__}: {result}")
         print(f"Code runtime: {elapsed * 1000:.3f} ms")
 
-# Check if this file is being run directly
-# Prevent main() from running automatically when the file is imported
-if __name__ == "__main__":
 
-    # Start the main function
+# Check if this file is being run directly
+# Prevent main() from running automatically when imported
+if __name__ == "__main__":
     main()
