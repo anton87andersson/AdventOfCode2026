@@ -41,10 +41,6 @@ def apply_button(number, button):
     # Convert the number to octal digits
     if button == "oct":
         return int(oct(number)[2:])
-
-
-
-
     
 def star1(data):
 
@@ -126,14 +122,17 @@ def star2(data):
     # Return the sum of all unique numbers
     return sum(numbers)
 
-
-
-# Star 2 took 20 ms to execute before, so i will try to reduce the time and make it faster
+# OPTIMIZATION TIME #
+# Star 2 originally took around 20 ms to execute,
+# so I decided to optimize the code and reduce the runtime.
+#
 # * star2: ####### (hidden)
 # Code runtime: 20.361 ms
-# * star2_optimized: ###### (hidden) 
+#
+# * star2_optimized: ####### (hidden)
 # Code runtime: 6.301 ms
-# 3.23x faster , 69% of the time of star2 !
+#
+# 3.23x as fast, with a 69.05% reduction in runtime!
 
 def prepare_buttons(data):
 
@@ -228,10 +227,6 @@ def star2_optimized(data):
 
     # Return the sum of all unique numbers
     return sum(numbers)
-
-
-
-
 
 def main():
 
