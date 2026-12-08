@@ -136,7 +136,7 @@ def star2(data):
     # Prepare the input parameters
     seed, password_start, password_length = prepare_input(data)
 
-    # Apply the new security protocol
+    # Apply the new security protocol (the _ is ignored by python but added to be easier to read)
     password_start += 100_000_000_000_000
 
     # Calculate the password indices
