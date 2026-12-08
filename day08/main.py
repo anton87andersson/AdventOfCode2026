@@ -1,7 +1,6 @@
 from pathlib import Path
 from time import perf_counter
 
-
 def read_input(filename):
 
     # Get the path to the input file
@@ -9,7 +8,6 @@ def read_input(filename):
 
     # Read the file and split it into lines
     return path.read_text().splitlines()
-
 
 def prepare_input(data):
 
@@ -23,7 +21,6 @@ def prepare_input(data):
     password_length = int(data[2].split(": ")[1])
 
     return seed, password_start, password_length
-
 
 def star1(data):
 
@@ -71,7 +68,6 @@ def star1(data):
     password = word[start:end]
 
     return password
-
 
 def get_word_length(seed_length, step):
 
@@ -160,7 +156,6 @@ def star2(data):
 
     return password
 
-
 def main():
 
     # Read the puzzle input
@@ -178,7 +173,6 @@ def main():
 
         print(f"* {aoc_part.__name__}: {result}")
         print(f"Code runtime: {elapsed * 1000:.3f} ms")
-
 
 if __name__ == "__main__":
     main()
